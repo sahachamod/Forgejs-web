@@ -140,10 +140,6 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 pt-20 pb-20 sm:pt-28 sm:pb-28">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="hero-text max-w-lg">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-medium text-indigo-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-                v1.0 — Production Ready
-              </div>
               <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
                 Build full-stack apps{" "}
                 <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
