@@ -35,7 +35,16 @@ const sections = [
     title: "Frontend",
     items: [
       { id: "ui-components", label: "UI Components" },
+      { id: "threeui-components", label: "ThreeUI 3D Components" },
       { id: "material-ui", label: "Material UI" },
+    ],
+  },
+  {
+    title: "Dev Tools",
+    items: [
+      { id: "database-designer", label: "Visual Database Designer" },
+      { id: "component-gallery", label: "Component Gallery" },
+      { id: "docs-page", label: "Built-in Docs Page" },
     ],
   },
   {
@@ -43,8 +52,11 @@ const sections = [
     items: [
       { id: "testing", label: "Testing" },
       { id: "production-audit", label: "Production Audit" },
+      { id: "supply-chain", label: "Supply-Chain Security" },
+      { id: "observability", label: "Observability" },
       { id: "deployment", label: "Deployment" },
       { id: "cli-reference", label: "CLI Reference" },
+      { id: "full-workflow", label: "Full Workflow" },
     ],
   },
 ];

@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "ForgeJS — Full-Stack Framework for Node.js",
   description:
-    "An opinionated full-stack framework that scaffolds production-ready apps with Fastify, React, Tailwind CSS, authentication, and 43 UI components out of the box.",
+    "An opinionated full-stack TypeScript framework that scaffolds production-ready apps with Fastify, React, Tailwind CSS, authentication, 116 UI components, and 103 interactive 3D components.",
   keywords: [
     "ForgeJS",
     "Node.js framework",
@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     "Fastify",
     "React",
     "Tailwind CSS",
+    "Three.js",
+    "TypeScript",
   ],
 };
 

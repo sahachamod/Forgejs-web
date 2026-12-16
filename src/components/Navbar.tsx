@@ -57,10 +57,24 @@ export default function Navbar() {
             Features
           </Link>
           <Link
-            href="/#quickstart"
-            className="nav-link text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-200 py-1"
+            href="/components"
+            className={`nav-link text-sm font-medium transition-colors duration-200 py-1 ${
+              pathname === "/components"
+                ? "text-primary active"
+                : "text-slate-500 hover:text-slate-900"
+            }`}
           >
-            Quick Start
+            Components
+          </Link>
+          <Link
+            href="/3d"
+            className={`nav-link text-sm font-medium transition-colors duration-200 py-1 ${
+              pathname === "/3d"
+                ? "text-primary active"
+                : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            ThreeUI
           </Link>
           <Link
             href="/docs"
@@ -126,11 +140,26 @@ export default function Navbar() {
             Features
           </Link>
           <Link
-            href="/#quickstart"
+            href="/components"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              pathname === "/components"
+                ? "text-primary bg-indigo-50"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            }`}
           >
-            Quick Start
+            Components
+          </Link>
+          <Link
+            href="/3d"
+            onClick={() => setMobileOpen(false)}
+            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              pathname === "/3d"
+                ? "text-primary bg-indigo-50"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            }`}
+          >
+            ThreeUI
           </Link>
           <Link
             href="/docs"

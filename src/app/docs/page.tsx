@@ -78,11 +78,14 @@ export default function DocsPage() {
               <li>React frontend with Vite and Tailwind CSS</li>
               <li>Session or JWT authentication with RBAC</li>
               <li>Database support for PostgreSQL, MySQL, SQLite, or MongoDB</li>
-              <li>43 mobile-responsive UI components</li>
+              <li>116 mobile-responsive UI components across 8 categories</li>
+              <li>103 interactive 3D components via ThreeUI</li>
+              <li>Visual database designer at /dev/database</li>
               <li>Background job queues with BullMQ</li>
               <li>Event-driven architecture with listeners</li>
               <li>Prometheus metrics and OpenTelemetry tracing</li>
               <li>Security hardening with Helmet, rate limiting, and CORS</li>
+              <li>Supply-chain security with SBOM, CodeQL, and Dependabot</li>
               <li>Docker configuration and CI/CD workflows</li>
             </ul>
           </section>
@@ -131,6 +134,11 @@ export default function DocsPage() {
                     <td className="px-4 py-2.5"><Code>--auth</Code></td>
                     <td className="px-4 py-2.5"><Code>none</Code> <Code>session</Code> <Code>jwt</Code></td>
                     <td className="px-4 py-2.5">Authentication strategy</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5"><Code>--api-only</Code></td>
+                    <td className="px-4 py-2.5">—</td>
+                    <td className="px-4 py-2.5">API only, no frontend or web build/CI</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2.5"><Code>--no-install</Code></td>
@@ -712,7 +720,7 @@ export default class PostController {
               UI Components
             </h2>
             <p className="mt-6 text-sm text-slate-600">
-              ForgeJS ships with 43 mobile-responsive Tailwind CSS components.
+              ForgeJS ships with 116 mobile-responsive Tailwind CSS components across 8 categories.
               Unlike a dependency you import, these are copied directly into
               your project — you own the source and can customize freely.
             </p>
@@ -741,24 +749,36 @@ export default class PostController {
                 </thead>
                 <tbody className="text-slate-600">
                   <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-medium">Layout</td>
-                    <td className="px-4 py-2.5">Navbar, Sidebar, Footer, Breadcrumb, Stepper, PageHeader, Divider</td>
+                    <td className="px-4 py-2.5 font-medium">Layout (15)</td>
+                    <td className="px-4 py-2.5">Navbar, Sidebar, Footer, Breadcrumb, Stepper, PageHeader, Divider, Container, Stack, AspectRatio, ScrollArea, Collapsible, Resizable, BottomNav, MegaMenu</td>
                   </tr>
                   <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-medium">Forms</td>
-                    <td className="px-4 py-2.5">Button, Input, Dropdown, Checkbox, RadioGroup, Switch, Textarea, Select, Slider, SearchInput</td>
+                    <td className="px-4 py-2.5 font-medium">Forms (21)</td>
+                    <td className="px-4 py-2.5">Button, Input, Dropdown, Checkbox, RadioGroup, Switch, Textarea, Select, Slider, SearchInput, PasswordInput, FileDropzone, NumberInput, PinInput, TagsInput, ToggleGroup, Combobox, FormField, FileButton, ColorSwatch, DatePicker</td>
                   </tr>
                   <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-medium">Surfaces</td>
-                    <td className="px-4 py-2.5">Card, Modal, Tabs, Accordion, Drawer, Popover, ConfirmDialog</td>
+                    <td className="px-4 py-2.5 font-medium">Surfaces (11)</td>
+                    <td className="px-4 py-2.5">Card, Modal, Tabs, Accordion, Drawer, Popover, ConfirmDialog, Sheet, CommandPalette, ContextMenu, HoverCard</td>
                   </tr>
                   <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-medium">Feedback</td>
-                    <td className="px-4 py-2.5">Alert, Badge, Toast, ToastProvider, Spinner, Tooltip, Progress, Skeleton, EmptyState</td>
+                    <td className="px-4 py-2.5 font-medium">Feedback (15)</td>
+                    <td className="px-4 py-2.5">Alert, Badge, Toast/Toaster, Spinner, Tooltip, Progress, Skeleton, EmptyState, Banner, Callout, Countdown, LoadingOverlay, InlineAlert, NotificationItem</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Data Display (24)</td>
+                    <td className="px-4 py-2.5">Avatar, AvatarGroup, Table, Pagination, StatCard, Rating, Timeline, DescriptionList, Chip, TreeView, Calendar, List, PricingCard, TestimonialCard, FeatureCard, UserCard, MetricBar, ActivityFeed, FileList, SortableHeader, KanbanColumn, Stat, ComparisonTable, Marquee</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Utility (9)</td>
+                    <td className="px-4 py-2.5">CopyButton, Kbd, CodeBlock, Truncate, Highlight, ScrollToTop, ThemeSwitcher, VisuallyHidden, StepperForm</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Charts (11)</td>
+                    <td className="px-4 py-2.5">BarChart, HorizontalBarChart, LineChart, MultiLineChart, AreaChart, DonutChart, PieChart, Sparkline, ProgressRing, RadarChart, Heatmap</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2.5 font-medium">Data Display</td>
-                    <td className="px-4 py-2.5">Avatar, Table, Pagination, StatCard, Rating, Timeline, DescriptionList, Chip</td>
+                    <td className="px-4 py-2.5 font-medium">Pages (10)</td>
+                    <td className="px-4 py-2.5">SignIn, SignUp, ForgotPassword, Landing, AdminDashboard, SuperAdminDashboard, SearchDashboard, UserProfile, NavbarDark, DashboardSidebar</td>
                   </tr>
                 </tbody>
               </table>
@@ -791,6 +811,70 @@ function SaveButton() {
 }`}</CodeBlock>
           </section>
 
+          {/* ThreeUI 3D Components */}
+          <section id="threeui-components" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              ThreeUI 3D Components
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              ForgeJS includes <strong>103 interactive 3D components</strong> powered by ThreeUI — a Three.js component library included by default. Browse them in the live 3D gallery at <Code>/3d</Code>.
+            </p>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Component categories</h3>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+                <thead className="bg-slate-50">
+                  <tr>
+                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Category</th>
+                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Count</th>
+                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Examples</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-600">
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Backgrounds</td>
+                    <td className="px-4 py-2.5">25</td>
+                    <td className="px-4 py-2.5">Halftones, constellations, warp fields, dot matrices, CRT effects, ribbons, liquid forms</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Buttons</td>
+                    <td className="px-4 py-2.5">17</td>
+                    <td className="px-4 py-2.5">3D-rendered buttons with shaders, skeuomorphic toggles, circle and rectangle variants</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Effects</td>
+                    <td className="px-4 py-2.5">16</td>
+                    <td className="px-4 py-2.5">Portals, lasers, structure flows, predictive arcs, typography vortexes</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">CTAs</td>
+                    <td className="px-4 py-2.5">9</td>
+                    <td className="px-4 py-2.5">Call-to-action sections with 3D elements, newsletter footers, editorial intros</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-medium">Typography</td>
+                    <td className="px-4 py-2.5">8</td>
+                    <td className="px-4 py-2.5">3D text animations, kinetic typography, text collections</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2.5 font-medium">Scenes</td>
+                    <td className="px-4 py-2.5">28</td>
+                    <td className="px-4 py-2.5">Bookshelves, temples, globe collections, galleries, element displays</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">GPU optimization</h3>
+            <p className="mt-3 text-sm text-slate-600">
+              ThreeUI uses <Code>IntersectionObserver</Code> to mount and unmount 3D components as they scroll in and out of view. This keeps only <strong>4-8 active WebGL contexts</strong> at any time instead of 103, ensuring smooth performance on all devices.
+            </p>
+
+            <Callout type="tip">
+              The 3D gallery at <Code>/3d</Code> provides interactive previews of all 103 components. Each component is GPU-optimized and ready for production use.
+            </Callout>
+          </section>
+
           {/* Material UI */}
           <section id="material-ui" className="mb-20">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
@@ -807,6 +891,76 @@ function SaveButton() {
               gives you a base theme to customize. You can use MUI components
               alongside or instead of the built-in Tailwind components.
             </p>
+          </section>
+
+          {/* Visual Database Designer */}
+          <section id="database-designer" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Visual Database Designer
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              ForgeJS includes a browser-based ERD (Entity Relationship Diagram) tool at <Code>/dev/database</Code>. Design your database schema visually without writing SQL.
+            </p>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Three tabs</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+              <li><strong>Add Table</strong> — Create tables visually with column types, primary keys, nullable, unique, and default values</li>
+              <li><strong>SQL Editor</strong> — Import SQL by pasting CREATE TABLE statements, or export your schema as migration-ready SQL</li>
+              <li><strong>ERD</strong> — Auto-layout entity relationship diagram with orthogonal relation lines and drag-and-drop positioning</li>
+            </ul>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Relationships</h3>
+            <p className="mt-3 text-sm text-slate-600">
+              Define relationships between tables: one-to-one, one-to-many, and many-to-many. Relations are color-coded in the ERD view:
+            </p>
+            <ul className="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+              <li><span className="text-indigo-600 font-medium">Indigo</span> — one-to-one</li>
+              <li><span className="text-sky-600 font-medium">Sky blue</span> — one-to-many</li>
+              <li><span className="text-purple-600 font-medium">Purple</span> — many-to-many</li>
+            </ul>
+
+            <Callout type="tip">
+              You can import existing SQL schemas by pasting CREATE TABLE statements in the SQL Editor tab. Tables are created automatically and appear in the ERD.
+            </Callout>
+          </section>
+
+          {/* Component Gallery */}
+          <section id="component-gallery" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Component Gallery
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              Every ForgeJS project includes two visual component galleries:
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+              <li><Code>/components</Code> — Visual gallery of all 116 UI components with live previews, source-code viewer, and one-click install commands</li>
+              <li><Code>/3d</Code> — Live 3D gallery of all 103 ThreeUI components with interactive previews</li>
+            </ul>
+            <p className="mt-4 text-sm text-slate-600">
+              Both galleries are available in development mode and let you browse, preview, and install components without leaving your browser.
+            </p>
+          </section>
+
+          {/* Built-in Docs Page */}
+          <section id="docs-page" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Built-in Documentation Page
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              Every scaffolded project includes a full documentation page at <Code>/docs</Code> with sidebar navigation styled like Laravel docs. It covers:
+            </p>
+            <ul className="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+              <li>Getting Started</li>
+              <li>Routing</li>
+              <li>Controllers</li>
+              <li>Models</li>
+              <li>Database</li>
+              <li>Authentication</li>
+              <li>Middleware</li>
+              <li>Services</li>
+              <li>UI Components</li>
+              <li>Dev Tools</li>
+            </ul>
           </section>
 
           {/* Testing */}
@@ -905,6 +1059,55 @@ forgejs gh:protect --yes
 forgejs gh:protect --branch main --reviews 2 --checks "ci"`}</CodeBlock>
           </section>
 
+          {/* Supply-Chain Security */}
+          <section id="supply-chain" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Supply-Chain Security
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              Every scaffolded project includes supply-chain protections wired into the CI pipeline:
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+              <li>CI fails on high or critical vulnerabilities in production dependencies</li>
+              <li>CycloneDX SBOM generated on every CI run</li>
+              <li>CodeQL static analysis on push, PR, and weekly schedule</li>
+              <li>Dependabot configured for npm and GitHub Actions</li>
+            </ul>
+            <p className="mt-4 text-sm text-slate-600">
+              All of these are configured in the <Code>.github/</Code> directory and work automatically with GitHub Actions.
+            </p>
+            <Callout>
+              The <Code>forgejs audit</Code> command checks production readiness including secrets, DB credentials, CORS, exposed Redis, .env hygiene, and dependency vulnerabilities.
+            </Callout>
+          </section>
+
+          {/* Observability */}
+          <section id="observability" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Observability
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              ForgeJS pre-wires three observability systems. All are inert until configured — zero-config to turn on:
+            </p>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Prometheus Metrics</h3>
+            <p className="mt-3 text-sm text-slate-600">
+              Application metrics are exposed at <Code>/metrics</Code> in Prometheus format. Configure your scraper to point at the endpoint.
+            </p>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">OpenTelemetry Tracing</h3>
+            <p className="mt-3 text-sm text-slate-600">
+              Distributed tracing is available over OTLP. Set the <Code>OTEL_EXPORTER_OTLP_ENDPOINT</Code> environment variable to enable:
+            </p>
+            <CodeBlock title=".env">{`OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Error Tracking</h3>
+            <p className="mt-3 text-sm text-slate-600">
+              Sentry-style error tracking is built in. Configure with your DSN:
+            </p>
+            <CodeBlock title=".env">{`SENTRY_DSN=https://your-key@sentry.io/your-project`}</CodeBlock>
+          </section>
+
           {/* Deployment */}
           <section id="deployment" className="mb-20">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
@@ -963,190 +1166,254 @@ SESSION_SECRET=your-long-random-secret`}</CodeBlock>
               CLI Reference
             </h2>
             <p className="mt-6 text-sm text-slate-600">
-              Complete list of all ForgeJS CLI commands:
+              ForgeJS has <strong>29 commands</strong> total. Here is every command with real-world examples.
             </p>
 
-            <h3 className="mt-8 text-lg font-semibold text-slate-900">Scaffolding</h3>
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Project Scaffolding</h3>
+            <CodeBlock title="Terminal">{`forgejs new my-app
+forgejs new my-app --db postgres --auth jwt
+forgejs new my-app --db sqlite --auth session
+forgejs new my-app --db mongodb --auth jwt
+forgejs new my-app --db none --no-install
+forgejs new my-api --db postgres --auth jwt --api-only`}</CodeBlock>
+
+            <CodeBlock title="Development">{`# Start development servers (API + Web with hot reload)
+forgejs dev
+
+# Show project configuration
+forgejs info`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Code Generators</h3>
+
+            <CodeBlock title="Controller — CRUD skeleton">{`forgejs make:controller Post
+forgejs make:controller User
+forgejs make:controller OrderItem`}</CodeBlock>
+
+            <CodeBlock title="Model — Knex (SQL) or Mongoose (MongoDB)">{`forgejs make:model Post
+forgejs make:model User
+forgejs make:model Category`}</CodeBlock>
+
+            <CodeBlock title="Middleware — Fastify preHandler hook">{`forgejs make:middleware RateLimit
+forgejs make:middleware Logger
+forgejs make:middleware AdminOnly`}</CodeBlock>
+
+            <CodeBlock title="Service — Reusable business logic">{`forgejs make:service Payment
+forgejs make:service Notification
+forgejs make:service FileUpload`}</CodeBlock>
+
+            <CodeBlock title="Request — ajv validation schema">{`forgejs make:request CreatePost
+forgejs make:request UpdateUser
+forgejs make:request LoginRequest`}</CodeBlock>
+
+            <CodeBlock title="Job — Background task with BullMQ + Redis">{`forgejs make:job SendWelcomeEmail
+forgejs make:job ProcessUpload
+forgejs make:job GenerateReport`}</CodeBlock>
+
+            <CodeBlock title="Event & Listener">{`# Event — Domain event definition
+forgejs make:event OrderPlaced
+forgejs make:event UserRegistered
+forgejs make:event PaymentFailed
+
+# Listener — wired to a specific event
+forgejs make:listener SendOrderConfirmation --on OrderPlaced
+forgejs make:listener UpdateInventory --on OrderPlaced
+forgejs make:listener SendWelcomeEmail --on UserRegistered`}</CodeBlock>
+
+            <CodeBlock title="Policy — Authorization rules">{`forgejs make:policy Post
+forgejs make:policy Comment
+forgejs make:policy Organization`}</CodeBlock>
+
+            <CodeBlock title="Route — auto-registered in routes/index.ts">{`forgejs make:route posts --controller Post
+forgejs make:route users --controller User
+forgejs make:route categories --controller Category`}</CodeBlock>
+
+            <CodeBlock title="Migration — Knex migration (SQL only)">{`forgejs make:migration create_posts_table
+forgejs make:migration add_avatar_to_users
+forgejs make:migration create_order_items_table`}</CodeBlock>
+
+            <CodeBlock title="Seeder">{`forgejs make:seeder UserSeeder
+forgejs make:seeder PostSeeder
+forgejs make:seeder CategorySeeder`}</CodeBlock>
+
+            <CodeBlock title="Test — feature test with CRUD stubs">{`forgejs make:test Post
+forgejs make:test User
+forgejs make:test Order`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Authentication &amp; RBAC</h3>
+            <CodeBlock title="Terminal">{`# Add or replace auth strategy on existing project
+forgejs make:auth jwt
+forgejs make:auth session
+
+# Generate SignUp and SignIn React pages
+forgejs make:auth-pages
+
+# Grant an RBAC role to a user by email
+forgejs user:role jane@example.com admin
+forgejs user:role john@example.com editor
+forgejs user:role support@example.com moderator`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Database Commands</h3>
+            <CodeBlock title="Terminal">{`# Run all pending migrations
+forgejs db:migrate
+
+# Roll back the last batch of migrations
+forgejs db:rollback
+
+# Run all seeders
+forgejs db:seed
+
+# Run a specific seeder by name
+forgejs db:seed UserSeeder`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">UI Components (116 total)</h3>
+            <CodeBlock title="Terminal">{`# List all 116 available components with descriptions
+forgejs ui:list
+
+# Install one or more components
+forgejs ui:add navbar
+forgejs ui:add navbar sidebar button card modal
+forgejs ui:add table calendar pricingcard datepicker
+forgejs ui:add toast alert badge spinner progress
+forgejs ui:add commandpalette drawer sheet tabs accordion
+
+# Install page templates
+forgejs ui:add signin signup forgotpassword
+forgejs ui:add landing admindashboard superadmindashboard
+forgejs ui:add searchdashboard userprofile
+forgejs ui:add navbardark dashboardsidebar
+
+# Install chart components
+forgejs ui:add barchart linechart areachart donutchart piechart
+forgejs ui:add sparkline heatmap radarchart progressring
+
+# Remove installed components
+forgejs ui:remove sidebar
+forgejs ui:remove modal card
+
+# Add Material UI support (ThemeProvider + CssBaseline)
+forgejs ui:mui
+
+# Install 103 ThreeUI 3D components + /3d gallery page
+forgejs ui:3d`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Security &amp; GitHub</h3>
+            <CodeBlock title="Terminal">{`# Production-readiness audit
+# Checks: secrets, DB credentials, CORS, exposed Redis, .env hygiene, npm vulnerabilities
+forgejs audit
+
+# Set up GitHub branch protection
+forgejs gh:protect
+
+# Preview protection rules without applying
+forgejs gh:protect --dry-run
+
+# Skip confirmation prompt
+forgejs gh:protect --yes
+
+# Custom branch and settings
+forgejs gh:protect --branch develop --reviews 2 --checks api web security`}</CodeBlock>
+
+            <h3 className="mt-8 text-lg font-semibold text-slate-900">Available Flags</h3>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
                 <thead className="bg-slate-50">
                   <tr>
                     <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Command</th>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Description</th>
+                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Flags</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-600">
                   <tr className="border-b border-slate-100">
                     <td className="px-4 py-2.5 font-mono text-xs"><Code>forgejs new &lt;name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Create a new project</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3 className="mt-8 text-lg font-semibold text-slate-900">Generators</h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Command</th>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Description</th>
-                  </tr>
-                </thead>
-                <tbody className="text-slate-600">
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:controller &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a controller</td>
+                    <td className="px-4 py-2.5"><Code>--db</Code>, <Code>--auth</Code>, <Code>--api-only</Code>, <Code>--no-install</Code></td>
                   </tr>
                   <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:middleware &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate middleware</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:model &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a model</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:service &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a service</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:request &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a request validator</td>
+                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:listener &lt;name&gt;</Code></td>
+                    <td className="px-4 py-2.5"><Code>-e</Code>, <Code>--on &lt;Event&gt;</Code></td>
                   </tr>
                   <tr className="border-b border-slate-100">
                     <td className="px-4 py-2.5 font-mono text-xs"><Code>make:route &lt;name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a route file (use <Code>-c</Code> to wire a controller)</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:migration &lt;name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a database migration</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:seeder &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a database seeder</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:job &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a background job</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:event &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate an event class</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:listener &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a listener (use <Code>--on</Code> to bind to an event)</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:policy &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate an authorization policy</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:test &lt;Name&gt;</Code></td>
-                    <td className="px-4 py-2.5">Generate a feature test</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:auth &lt;strategy&gt;</Code></td>
-                    <td className="px-4 py-2.5">Add authentication (<Code>session</Code> or <Code>jwt</Code>)</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>make:auth-pages</Code></td>
-                    <td className="px-4 py-2.5">Generate Sign Up / Sign In pages</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3 className="mt-8 text-lg font-semibold text-slate-900">Database</h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Command</th>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Description</th>
-                  </tr>
-                </thead>
-                <tbody className="text-slate-600">
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>db:migrate</Code></td>
-                    <td className="px-4 py-2.5">Run pending migrations</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>db:rollback</Code></td>
-                    <td className="px-4 py-2.5">Roll back last migration batch</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>db:seed [name]</Code></td>
-                    <td className="px-4 py-2.5">Run all seeders or a specific one</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3 className="mt-8 text-lg font-semibold text-slate-900">UI</h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Command</th>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Description</th>
-                  </tr>
-                </thead>
-                <tbody className="text-slate-600">
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>ui:list</Code></td>
-                    <td className="px-4 py-2.5">List all available components</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>ui:add &lt;names...&gt;</Code></td>
-                    <td className="px-4 py-2.5">Add components to your project</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>ui:remove &lt;names...&gt;</Code></td>
-                    <td className="px-4 py-2.5">Remove components from your project</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>ui:mui</Code></td>
-                    <td className="px-4 py-2.5">Install and configure Material UI</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3 className="mt-8 text-lg font-semibold text-slate-900">Operations</h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Command</th>
-                    <th className="text-left px-4 py-2.5 font-semibold text-slate-700 border-b border-slate-200">Description</th>
-                  </tr>
-                </thead>
-                <tbody className="text-slate-600">
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>dev</Code></td>
-                    <td className="px-4 py-2.5">Start API and web in development mode</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>info</Code></td>
-                    <td className="px-4 py-2.5">Show project configuration</td>
-                  </tr>
-                  <tr className="border-b border-slate-100">
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>audit</Code></td>
-                    <td className="px-4 py-2.5">Run production readiness scorecard</td>
+                    <td className="px-4 py-2.5"><Code>-c</Code>, <Code>--controller &lt;Name&gt;</Code></td>
                   </tr>
                   <tr className="border-b border-slate-100">
                     <td className="px-4 py-2.5 font-mono text-xs"><Code>gh:protect</Code></td>
-                    <td className="px-4 py-2.5">Configure GitHub branch protection</td>
+                    <td className="px-4 py-2.5"><Code>--branch</Code>, <Code>--checks</Code>, <Code>--reviews</Code>, <Code>--dry-run</Code>, <Code>-y</Code>, <Code>--yes</Code></td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="px-4 py-2.5 font-mono text-xs">Any command</td>
+                    <td className="px-4 py-2.5"><Code>-h</Code>, <Code>--help</Code></td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2.5 font-mono text-xs"><Code>user:role &lt;email&gt; &lt;role&gt;</Code></td>
-                    <td className="px-4 py-2.5">Assign a role to a user</td>
+                    <td className="px-4 py-2.5 font-mono text-xs"><Code>forgejs</Code></td>
+                    <td className="px-4 py-2.5"><Code>-V</Code>, <Code>--version</Code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
+          </section>
+
+          {/* Full Workflow */}
+          <section id="full-workflow" className="mb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 border-b border-slate-200 pb-3">
+              Full Workflow Example
+            </h2>
+            <p className="mt-6 text-sm text-slate-600">
+              Here is a complete workflow from project creation to production deployment — every step you would take to build and ship a blog application:
+            </p>
+
+            <CodeBlock title="Complete blog app workflow">{`# 1. Create project
+forgejs new blog --db postgres --auth jwt
+
+# 2. Enter project and install
+cd blog
+npm install
+
+# 3. Generate a full resource
+forgejs make:model Post
+forgejs make:migration create_posts_table
+forgejs make:controller Post
+forgejs make:route posts --controller Post
+forgejs make:request CreatePost
+forgejs make:test Post
+
+# 4. Run migrations
+forgejs db:migrate
+
+# 5. Add UI components
+forgejs ui:add navbar sidebar card button modal table toast
+forgejs ui:add signin signup landing
+
+# 6. Optionally add 3D components
+forgejs ui:3d
+
+# 7. Start development
+forgejs dev
+# → API:  http://localhost:4000
+# → Web:  http://localhost:5173
+# → Docs: http://localhost:4000/docs
+
+# 8. Add background jobs and events
+forgejs make:event PostPublished
+forgejs make:listener NotifySubscribers --on PostPublished
+forgejs make:job SendNewsletterEmail
+
+# 9. Add authorization
+forgejs make:policy Post
+
+# 10. Seed test data
+forgejs make:seeder PostSeeder
+forgejs db:seed
+
+# 11. Audit before deploy
+forgejs audit
+
+# 12. Lock down GitHub
+forgejs gh:protect --dry-run
+forgejs gh:protect --yes`}</CodeBlock>
+
+            <Callout type="tip">
+              This workflow produces a fully working blog with authentication, authorization, background jobs, event handling, test coverage, and production security — all from CLI commands.
+            </Callout>
           </section>
 
           {/* Bottom nav */}

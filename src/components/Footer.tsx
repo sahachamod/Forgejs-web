@@ -27,8 +27,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-slate-500">
-              An opinionated full-stack framework for building production-ready
-              applications with Fastify, React, and Tailwind CSS.
+              The full-stack TypeScript framework. Fastify + React + Tailwind
+              with 116 UI components and 103 3D components.
             </p>
           </div>
 
@@ -100,15 +100,15 @@ export default function Footer() {
                   href="/docs#ui-components"
                   className="text-sm text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  UI Components
+                  116 UI Components
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/docs#testing"
+                  href="/docs#threeui-components"
                   className="text-sm text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  Testing
+                  103 3D Components
                 </Link>
               </li>
             </ul>
