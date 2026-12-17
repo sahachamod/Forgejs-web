@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import { useState, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 
 const S = "https://threeui.com/social/pages";
@@ -146,18 +146,18 @@ const allComponents = [
 const categories = ["All", "Sections", "Landing Pages", "Buttons", "3D Assets", "Backgrounds", "Text Animation", "Hero", "Three.js", "UI Elements", "CSS", "Motion Design"];
 const ITEMS_PER_PAGE = 12;
 
-const catMeta: Record<string, { icon: string; gradient: string; border: string; bg: string; text: string }> = {
-  Sections:        { icon: "\u{1F4D0}", gradient: "from-blue-500 to-blue-600",    border: "border-blue-500/30",    bg: "bg-blue-500/10",    text: "text-blue-400" },
-  "Landing Pages": { icon: "\u{1F5A5}️", gradient: "from-violet-500 to-purple-600", border: "border-violet-500/30", bg: "bg-violet-500/10", text: "text-violet-400" },
-  Buttons:         { icon: "\u{1F518}", gradient: "from-cyan-500 to-teal-600",    border: "border-cyan-500/30",    bg: "bg-cyan-500/10",    text: "text-cyan-400" },
-  "3D Assets":     { icon: "\u{1F3AE}", gradient: "from-emerald-500 to-green-600", border: "border-emerald-500/30", bg: "bg-emerald-500/10", text: "text-emerald-400" },
-  Backgrounds:     { icon: "\u{1F30C}", gradient: "from-indigo-500 to-blue-600",  border: "border-indigo-500/30",  bg: "bg-indigo-500/10",  text: "text-indigo-400" },
-  "Text Animation":{ icon: "\u{1F524}", gradient: "from-amber-500 to-orange-600", border: "border-amber-500/30",   bg: "bg-amber-500/10",   text: "text-amber-400" },
-  Hero:            { icon: "\u{1F9B8}", gradient: "from-rose-500 to-pink-600",    border: "border-rose-500/30",    bg: "bg-rose-500/10",    text: "text-rose-400" },
-  "Three.js":      { icon: "\u{1F9CA}", gradient: "from-sky-500 to-cyan-600",     border: "border-sky-500/30",     bg: "bg-sky-500/10",     text: "text-sky-400" },
-  "UI Elements":   { icon: "✨",    gradient: "from-fuchsia-500 to-pink-600", border: "border-fuchsia-500/30", bg: "bg-fuchsia-500/10", text: "text-fuchsia-400" },
-  CSS:             { icon: "\u{1F3A8}", gradient: "from-orange-500 to-red-600",   border: "border-orange-500/30",  bg: "bg-orange-500/10",  text: "text-orange-400" },
-  "Motion Design": { icon: "\u{1F3AC}", gradient: "from-pink-500 to-rose-600",    border: "border-pink-500/30",    bg: "bg-pink-500/10",    text: "text-pink-400" },
+const catMeta: Record<string, { icon: string; color: string; bg: string; border: string }> = {
+  Sections:        { icon: "\u{1F4D0}", color: "text-blue-700",    bg: "bg-blue-50",    border: "border-blue-200" },
+  "Landing Pages": { icon: "\u{1F5A5}️", color: "text-violet-700", bg: "bg-violet-50", border: "border-violet-200" },
+  Buttons:         { icon: "\u{1F518}", color: "text-cyan-700",    bg: "bg-cyan-50",    border: "border-cyan-200" },
+  "3D Assets":     { icon: "\u{1F3AE}", color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200" },
+  Backgrounds:     { icon: "\u{1F30C}", color: "text-indigo-700",  bg: "bg-indigo-50",  border: "border-indigo-200" },
+  "Text Animation":{ icon: "\u{1F524}", color: "text-amber-700",   bg: "bg-amber-50",   border: "border-amber-200" },
+  Hero:            { icon: "\u{1F9B8}", color: "text-rose-700",    bg: "bg-rose-50",    border: "border-rose-200" },
+  "Three.js":      { icon: "\u{1F9CA}", color: "text-sky-700",     bg: "bg-sky-50",     border: "border-sky-200" },
+  "UI Elements":   { icon: "✨",    color: "text-fuchsia-700", bg: "bg-fuchsia-50", border: "border-fuchsia-200" },
+  CSS:             { icon: "\u{1F3A8}", color: "text-orange-700",  bg: "bg-orange-50",  border: "border-orange-200" },
+  "Motion Design": { icon: "\u{1F3AC}", color: "text-pink-700",    bg: "bg-pink-50",    border: "border-pink-200" },
 };
 
 function TiltCard({ comp, index }: { comp: typeof allComponents[0]; index: number }) {
@@ -170,11 +170,11 @@ function TiltCard({ comp, index }: { comp: typeof allComponents[0]; index: numbe
     const rect = card.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const rotateX = (y - 0.5) * -12;
-    const rotateY = (x - 0.5) * 12;
+    const rotateX = (y - 0.5) * -8;
+    const rotateY = (x - 0.5) * 8;
     card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
     if (glowRef.current) {
-      glowRef.current.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(99,102,241,0.15) 0%, transparent 60%)`;
+      glowRef.current.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(79,70,229,0.08) 0%, transparent 60%)`;
       glowRef.current.style.opacity = "1";
     }
   }, []);
@@ -194,13 +194,13 @@ function TiltCard({ comp, index }: { comp: typeof allComponents[0]; index: numbe
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative rounded-2xl border border-white/[0.06] bg-white/[0.03] overflow-hidden transition-all duration-300 ease-out will-change-transform"
+      className="group relative rounded-xl border border-slate-200 bg-white overflow-hidden transition-all duration-300 ease-out will-change-transform hover:shadow-lg hover:shadow-indigo-100/50 hover:border-indigo-200"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div ref={glowRef} className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300" />
 
-      <div className="relative h-48 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/20 to-transparent z-[2]" />
+      <div className="relative h-48 overflow-hidden bg-slate-100">
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent z-[2]" />
         <img
           src={comp.image}
           alt={comp.name}
@@ -208,83 +208,35 @@ function TiltCard({ comp, index }: { comp: typeof allComponents[0]; index: numbe
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         {comp.featured && (
-          <div className="absolute top-3 right-3 z-[3] flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/90 to-orange-500/90 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+          <div className="absolute top-3 right-3 z-[3] flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
             <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
             Featured
           </div>
         )}
         {meta && (
-          <div className={`absolute top-3 left-3 z-[3] flex items-center gap-1.5 rounded-full border ${meta.border} ${meta.bg} px-2.5 py-1 backdrop-blur-sm`}>
+          <div className={`absolute top-3 left-3 z-[3] flex items-center gap-1.5 rounded-full border ${meta.border} ${meta.bg} px-2.5 py-1`}>
             <span className="text-xs">{meta.icon}</span>
-            <span className={`text-[10px] font-semibold ${meta.text}`}>{comp.category}</span>
+            <span className={`text-[10px] font-semibold ${meta.color}`}>{comp.category}</span>
           </div>
         )}
       </div>
 
       <div className="relative z-[2] p-5">
-        <h3 className="text-base font-semibold text-white mb-1.5 group-hover:text-indigo-300 transition-colors">{comp.name}</h3>
-        <p className="text-sm text-gray-400 leading-relaxed mb-4">{comp.description}</p>
-        <div className="flex items-center gap-3">
-          <div className="flex-1 rounded-lg bg-black/40 border border-white/[0.06] px-3 py-2 font-mono text-[11px] text-gray-400 overflow-hidden">
-            <span className="text-emerald-400 select-none">$ </span>
-            <span className="text-gray-300">npx threeui add </span>
-            <span className="text-indigo-400">{slug}</span>
+        <h3 className="text-sm font-semibold text-slate-900 mb-1.5 group-hover:text-primary transition-colors">{comp.name}</h3>
+        <p className="text-sm text-slate-500 leading-relaxed mb-4">{comp.description}</p>
+        <div className="flex items-center gap-2">
+          <div className="flex-1 rounded-lg bg-code-bg px-3 py-2 font-mono text-[11px] text-code-text overflow-hidden">
+            <span className="text-green-400 select-none">$ </span>
+            npx threeui add {slug}
           </div>
           <button
             onClick={() => { navigator.clipboard.writeText(`npx threeui add ${slug}`); }}
-            className="shrink-0 flex items-center justify-center h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.04] text-gray-400 hover:text-white hover:bg-white/[0.08] hover:border-indigo-500/30 transition-all"
+            className="shrink-0 flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-400 hover:text-primary hover:bg-indigo-50 hover:border-indigo-200 transition-all"
             title="Copy command"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
           </button>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function FloatingGeometry() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute top-20 left-[10%] w-32 h-32 opacity-[0.07]" style={{ animation: "float 20s ease-in-out infinite" }}>
-        <svg viewBox="0 0 100 100" fill="none"><polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" stroke="url(#g1)" strokeWidth="1" /><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#818cf8" /><stop offset="100%" stopColor="#6366f1" /></linearGradient></defs></svg>
-      </div>
-      <div className="absolute top-40 right-[15%] w-24 h-24 opacity-[0.05]" style={{ animation: "float 15s ease-in-out infinite reverse" }}>
-        <svg viewBox="0 0 100 100" fill="none"><rect x="10" y="10" width="80" height="80" rx="4" stroke="#a78bfa" strokeWidth="1" transform="rotate(45 50 50)" /></svg>
-      </div>
-      <div className="absolute top-60 left-[60%] w-20 h-20 opacity-[0.06]" style={{ animation: "float 18s ease-in-out infinite 2s" }}>
-        <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" stroke="#38bdf8" strokeWidth="1" /><circle cx="50" cy="50" r="25" stroke="#38bdf8" strokeWidth="0.5" /></svg>
-      </div>
-      <div className="absolute top-[70%] left-[20%] w-28 h-28 opacity-[0.04]" style={{ animation: "float 22s ease-in-out infinite 4s" }}>
-        <svg viewBox="0 0 100 100" fill="none"><polygon points="50,10 90,90 10,90" stroke="#f472b6" strokeWidth="1" /></svg>
-      </div>
-    </div>
-  );
-}
-
-function GridBackground() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-indigo-600/[0.04] blur-[120px]" />
-      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full bg-violet-600/[0.03] blur-[100px]" />
-    </div>
-  );
-}
-
-function StatOrb({ value, label, color }: { value: string; label: string; color: string }) {
-  return (
-    <div className="relative group">
-      <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${color} opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500`} />
-      <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-sm px-6 py-5 text-center hover:border-white/[0.12] transition-all">
-        <div className="text-3xl font-bold text-white mb-1">{value}</div>
-        <div className="text-sm text-gray-400">{label}</div>
       </div>
     </div>
   );
@@ -312,84 +264,83 @@ export default function ThreeUIPage() {
   const changePage = (page: number) => { setCurrentPage(page); window.scrollTo({ top: 400, behavior: "smooth" }); };
   const changeCategory = (cat: string) => { setActiveCategory(cat); setCurrentPage(1); };
   const categoryCounts = useMemo(() => { const c: Record<string, number> = { All: allComponents.length }; for (const x of allComponents) c[x.category] = (c[x.category] || 0) + 1; return c; }, []);
-
   const featuredItems = useMemo(() => allComponents.filter((c) => c.featured), []);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen">
       <style>{`
-        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
-        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.3); opacity: 0; } }
-        @keyframes grid-fade { 0% { opacity: 0; transform: translateY(16px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes grid-fade { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
         .grid-fade-in { animation: grid-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
       `}</style>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-white/[0.04]">
-        <GridBackground />
-        <FloatingGeometry />
-
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 pt-16 pb-20">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-            <Link href="/" className="hover:text-gray-300 transition-colors">Home</Link>
+      {/* Hero */}
+      <section className="relative overflow-hidden hero-gradient border-b border-slate-100">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 pt-12 pb-14">
+          <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
+            <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
-            <span className="text-indigo-400 font-medium">ThreeUI</span>
+            <span className="text-primary font-medium">ThreeUI</span>
           </div>
 
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-sm text-indigo-400 mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" style={{ animation: "pulse-ring 1.5s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
-              </span>
-              {allComponents.length} Interactive Components
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 mb-5">
+                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+                Powered by ThreeUI
+              </div>
+              <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+                {allComponents.length} interactive{" "}
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">3D components</span>
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg max-w-lg">
+                GPU-optimized Three.js components across {categories.length - 1} categories. IntersectionObserver keeps only 4-8 active WebGL contexts at a time for optimal performance.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <div className="relative flex-1 max-w-sm">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                  <input
+                    type="text"
+                    placeholder="Search components..."
+                    value={search}
+                    onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
+                    className="w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                  />
+                </div>
+                <div className="flex rounded-lg border border-slate-200 overflow-hidden">
+                  <button onClick={() => setViewMode("grid")} className={`px-3 py-2.5 text-sm transition-all ${viewMode === "grid" ? "bg-primary text-white" : "bg-white text-slate-500 hover:bg-slate-50"}`}>
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                  </button>
+                  <button onClick={() => setViewMode("featured")} className={`px-3 py-2.5 text-sm transition-all ${viewMode === "featured" ? "bg-primary text-white" : "bg-white text-slate-500 hover:bg-slate-50"}`}>
+                    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="block text-white">ThreeUI</span>
-              <span className="block mt-2 bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">3D Component Library</span>
-            </h1>
-
-            <p className="mt-6 text-lg text-gray-400 leading-relaxed max-w-2xl">
-              GPU-optimized Three.js components for production React apps. Sections, landing pages, buttons, 3D assets, backgrounds, text animations, heroes, and more — each with IntersectionObserver for optimal performance.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <div className="relative flex-1 max-w-md">
-                <svg className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
-                <input
-                  type="text"
-                  placeholder="Search components..."
-                  value={search}
-                  onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] pl-12 pr-4 py-3.5 text-sm text-white placeholder:text-gray-500 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none backdrop-blur-sm transition-all"
-                />
-              </div>
-              <div className="flex rounded-xl border border-white/[0.08] overflow-hidden">
-                <button onClick={() => setViewMode("grid")} className={`px-4 py-3 text-sm font-medium transition-all ${viewMode === "grid" ? "bg-indigo-600 text-white" : "bg-white/[0.04] text-gray-400 hover:text-white"}`}>
-                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
-                </button>
-                <button onClick={() => setViewMode("featured")} className={`px-4 py-3 text-sm font-medium transition-all ${viewMode === "featured" ? "bg-indigo-600 text-white" : "bg-white/[0.04] text-gray-400 hover:text-white"}`}>
-                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                </button>
-              </div>
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { value: String(allComponents.length), label: "Total Components", color: "text-indigo-600 bg-indigo-50" },
+                { value: String(categories.length - 1), label: "Categories", color: "text-violet-600 bg-violet-50" },
+                { value: "GPU", label: "Optimized", color: "text-emerald-600 bg-emerald-50" },
+                { value: "R3F", label: "React Three Fiber", color: "text-sky-600 bg-sky-50" },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-xl border border-slate-200 bg-white p-4 text-center hover:border-indigo-200 hover:shadow-sm transition-all">
+                  <div className={`text-2xl font-bold ${stat.color.split(" ")[0]} sm:text-3xl`}>{stat.value}</div>
+                  <div className="mt-1 text-xs text-slate-500">{stat.label}</div>
+                </div>
+              ))}
             </div>
-          </div>
-
-          {/* Stats */}
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <StatOrb value={String(allComponents.length)} label="Total Components" color="from-indigo-600/20 to-indigo-600/0" />
-            <StatOrb value={String(categories.length - 1)} label="Categories" color="from-violet-600/20 to-violet-600/0" />
-            <StatOrb value="GPU" label="Optimized" color="from-emerald-600/20 to-emerald-600/0" />
-            <StatOrb value="R3F" label="React Three Fiber" color="from-cyan-600/20 to-cyan-600/0" />
           </div>
         </div>
       </section>
 
       {/* Category Navigation */}
-      <section className="sticky top-16 z-40 border-b border-white/[0.04] bg-gray-950/90 backdrop-blur-xl">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-4">
+      <section className="sticky top-16 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-3">
           <div className="flex gap-2 overflow-x-auto scrollbar-none pb-1 -mb-1">
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
@@ -398,15 +349,15 @@ export default function ThreeUIPage() {
                 <button
                   key={cat}
                   onClick={() => changeCategory(cat)}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/25"
-                      : "bg-white/[0.04] text-gray-400 border border-white/[0.06] hover:border-white/[0.12] hover:text-gray-200 hover:bg-white/[0.06]"
+                      ? "bg-primary text-white shadow-sm shadow-indigo-200"
+                      : "bg-slate-50 text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-100"
                   }`}
                 >
                   {meta && <span className="text-sm">{meta.icon}</span>}
                   {cat}
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isActive ? "bg-white/20" : "bg-white/[0.06]"}`}>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${isActive ? "bg-white/20 text-white" : "bg-white text-slate-500"}`}>
                     {categoryCounts[cat] || 0}
                   </span>
                 </button>
@@ -416,38 +367,35 @@ export default function ThreeUIPage() {
         </div>
       </section>
 
-      {/* Featured Showcase — only on "All" with no search */}
+      {/* Featured Showcase */}
       {activeCategory === "All" && !search && viewMode === "grid" && (
-        <section className="relative border-b border-white/[0.04]">
-          <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-16">
+        <section className="border-b border-slate-100 bg-surface py-14">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16">
             <div className="flex items-center gap-3 mb-8">
-              <div className="flex items-center gap-2">
-                <svg className="h-5 w-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <h2 className="text-xl font-bold text-white">Featured Components</h2>
-              </div>
-              <div className="h-px flex-1 bg-gradient-to-r from-white/[0.08] to-transparent" />
+              <svg className="h-5 w-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <h2 className="text-lg font-bold text-slate-900">Featured Components</h2>
+              <div className="h-px flex-1 bg-slate-200" />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredItems.slice(0, 6).map((comp, i) => {
+              {featuredItems.slice(0, 6).map((comp) => {
                 const meta = catMeta[comp.category];
                 const slug = comp.name.toLowerCase().replace(/[\s\/]/g, "-");
                 return (
-                  <div key={comp.name} className="group relative rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.05] to-transparent overflow-hidden hover:border-indigo-500/30 transition-all duration-300">
-                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/5 to-violet-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="relative h-56 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent z-[1]" />
+                  <div key={comp.name} className="group rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/40 transition-all duration-300">
+                    <div className="relative h-52 overflow-hidden bg-slate-100">
+                      <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent z-[1]" />
                       <img src={comp.image} alt={comp.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <div className={`absolute top-3 left-3 z-[2] flex items-center gap-1.5 rounded-full border ${meta.border} ${meta.bg} px-2.5 py-1 backdrop-blur-sm`}>
+                      <div className={`absolute top-3 left-3 z-[2] flex items-center gap-1.5 rounded-full border ${meta.border} ${meta.bg} px-2.5 py-1`}>
                         <span className="text-xs">{meta.icon}</span>
-                        <span className={`text-[10px] font-semibold ${meta.text}`}>{comp.category}</span>
+                        <span className={`text-[10px] font-semibold ${meta.color}`}>{comp.category}</span>
                       </div>
                     </div>
-                    <div className="relative z-[2] p-5">
-                      <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-indigo-300 transition-colors">{comp.name}</h3>
-                      <p className="text-sm text-gray-400 leading-relaxed mb-3">{comp.description}</p>
-                      <div className="rounded-lg bg-black/40 border border-white/[0.06] px-3 py-2 font-mono text-[11px] text-gray-400">
-                        <span className="text-emerald-400 select-none">$ </span>npx threeui add <span className="text-indigo-400">{slug}</span>
+                    <div className="p-5">
+                      <h3 className="text-base font-semibold text-slate-900 mb-1 group-hover:text-primary transition-colors">{comp.name}</h3>
+                      <p className="text-sm text-slate-500 leading-relaxed mb-3">{comp.description}</p>
+                      <div className="rounded-lg bg-code-bg px-3 py-2 font-mono text-[11px] text-code-text">
+                        <span className="text-green-400 select-none">$ </span>npx threeui add {slug}
                       </div>
                     </div>
                   </div>
@@ -459,22 +407,21 @@ export default function ThreeUIPage() {
       )}
 
       {/* Main Grid */}
-      <section className="relative">
-        <GridBackground />
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-12">
+      <section className="py-12">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-slate-900">
                 {activeCategory === "All" ? "All Components" : activeCategory}
               </h2>
-              <p className="text-sm text-gray-500 mt-1">
-                Showing <span className="text-gray-300 font-medium">{Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, filtered.length)}–{Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)}</span> of <span className="text-gray-300 font-medium">{filtered.length}</span> components
+              <p className="text-sm text-slate-500 mt-1">
+                Showing <span className="font-medium text-slate-700">{Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, filtered.length)}–{Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)}</span> of <span className="font-medium text-slate-700">{filtered.length}</span> components
               </p>
             </div>
           </div>
 
           {paginated.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {paginated.map((comp, i) => (
                 <div key={comp.name} className="grid-fade-in" style={{ animationDelay: `${i * 50}ms` }}>
                   <TiltCard comp={comp} index={i} />
@@ -482,43 +429,40 @@ export default function ThreeUIPage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-24">
-              <div className="text-5xl mb-4 opacity-30">🔍</div>
-              <p className="text-gray-400 text-lg">No components found</p>
-              <p className="text-gray-600 text-sm mt-2">Try adjusting your search or filters</p>
+            <div className="text-center py-20">
+              <p className="text-slate-500 text-lg">No components found.</p>
+              <p className="text-slate-400 text-sm mt-1">Try adjusting your search or filters.</p>
             </div>
           )}
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-12 flex items-center justify-center gap-2">
+            <div className="mt-10 flex items-center justify-center gap-1.5">
               <button
                 onClick={() => changePage(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-gray-400 hover:bg-white/[0.08] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                 Prev
               </button>
-              <div className="flex gap-1.5">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <button
-                    key={page}
-                    onClick={() => changePage(page)}
-                    className={`h-10 w-10 rounded-xl text-sm font-medium transition-all ${
-                      page === currentPage
-                        ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/25"
-                        : "border border-white/[0.08] bg-white/[0.04] text-gray-400 hover:bg-white/[0.08] hover:text-white"
-                    }`}
-                  >
-                    {page}
-                  </button>
-                ))}
-              </div>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => changePage(page)}
+                  className={`h-9 w-9 rounded-lg text-sm font-medium transition-all ${
+                    page === currentPage
+                      ? "bg-primary text-white shadow-sm shadow-indigo-200"
+                      : "border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
               <button
                 onClick={() => changePage(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-gray-400 hover:bg-white/[0.08] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 Next
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
@@ -529,34 +473,32 @@ export default function ThreeUIPage() {
       </section>
 
       {/* Category Overview */}
-      <section className="relative border-t border-white/[0.04]">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-20">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">Browse by Category</h2>
-            <p className="mt-3 text-gray-400">Explore {allComponents.length} components across {categories.length - 1} specialized categories</p>
+      <section className="border-t border-slate-100 bg-surface py-16">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Browse by Category</h2>
+            <p className="mt-3 text-base text-slate-600">Explore {allComponents.length} components across {categories.length - 1} specialized categories</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Object.entries(catMeta).map(([cat, meta]) => (
               <button
                 key={cat}
                 onClick={() => { changeCategory(cat); window.scrollTo({ top: 400, behavior: "smooth" }); }}
-                className="group relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 text-left hover:border-white/[0.12] transition-all duration-300 overflow-hidden"
+                className="group rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-indigo-200 hover:shadow-sm transition-all"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${meta.gradient} opacity-0 group-hover:opacity-[0.06] transition-opacity duration-500`} />
-                <div className="relative">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${meta.bg} text-lg`}>
-                        {meta.icon}
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">{cat}</h3>
-                        <p className={`text-xs ${meta.text}`}>{categoryCounts[cat] || 0} components</p>
-                      </div>
-                    </div>
-                    <svg className="h-5 w-5 text-gray-600 group-hover:text-gray-400 group-hover:translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
-                  </div>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5 group-hover:text-primary transition-colors">
+                    <span>{meta.icon}</span>
+                    {cat}
+                  </h3>
+                  <span className={`rounded-full ${meta.bg} px-2 py-0.5 text-[11px] font-semibold ${meta.color}`}>
+                    {categoryCounts[cat] || 0}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 text-xs text-slate-400 group-hover:text-primary transition-colors">
+                  View components
+                  <svg className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                 </div>
               </button>
             ))}
@@ -565,27 +507,22 @@ export default function ThreeUIPage() {
       </section>
 
       {/* Install CTA */}
-      <section className="relative border-t border-white/[0.04]">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-600/[0.03] to-transparent pointer-events-none" />
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-20">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm px-8 py-6 mb-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600/20 text-2xl">
-                {"\u{1F9CA}"}
-              </div>
+      <section className="border-t border-slate-100">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16 py-16">
+          <div className="cta-gradient rounded-2xl px-8 py-12 text-center sm:px-16">
+            <div className="inline-flex items-center gap-3 rounded-xl bg-white border border-slate-200 px-6 py-4 shadow-sm mb-6">
+              <span className="text-2xl">{"\u{1F9CA}"}</span>
               <div className="text-left">
-                <div className="text-sm font-semibold text-white">Get Started with ThreeUI</div>
-                <div className="font-mono text-sm text-indigo-400 mt-0.5">npx threeui@latest init</div>
+                <div className="text-sm font-semibold text-slate-900">Install ThreeUI</div>
+                <div className="font-mono text-xs text-slate-500 mt-0.5">npx threeui@latest init</div>
               </div>
             </div>
-            <p className="text-gray-400 max-w-lg mx-auto">
-              Install ThreeUI in your project and start adding GPU-optimized 3D components with a single command.
+            <p className="text-slate-600 max-w-lg mx-auto">
+              Add GPU-optimized 3D components to your project with a single command. Each component ships with IntersectionObserver for automatic WebGL context management.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <div className="rounded-xl bg-black/40 border border-white/[0.08] px-6 py-3 font-mono text-sm">
-                <span className="text-emerald-400 select-none">$ </span>
-                <span className="text-gray-300">npx threeui@latest init</span>
-              </div>
+            <div className="mt-5 inline-block rounded-lg bg-code-bg px-5 py-2.5 font-mono text-[13px]">
+              <span className="text-green-400 select-none">$ </span>
+              <span className="text-code-text">npx threeui@latest init</span>
             </div>
           </div>
         </div>
